@@ -34,6 +34,12 @@ and rebuild solution
 
 This should have created a `Release` folder where the new exe will be present. Use this new exe file to compile the exe for distribution.
 
+Another Issue i got was that the window would go green on linux. after some trouble shooting by using logs i fouund out that the pixel format that the camera on my thinkpad provided wasnt compatible with the SDL3 library. The format was `SDL_PIXELFORMAT_NV12` and to fix this i manually change the pixel format in my codebase like this to make the format `SDL_PIXELFORMAT_YUY2`:
+```
+SDL_CameraSpec spec;
+spec.format = SDL_PIXELFORMAT_YUY2;
+```
+
 ### Resources
 
 https://www.youtube.com/watch?v=nvDLBM0l7nA
