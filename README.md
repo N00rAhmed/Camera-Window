@@ -40,6 +40,8 @@ SDL_CameraSpec spec;
 spec.format = SDL_PIXELFORMAT_YUY2;
 ```
 
+Also always build SDL3 from source because building from just CMake causes certain dependencies to be left out sometimes. It's weird but this is an issue i've faced.
+
 ### Resources
 
 https://www.youtube.com/watch?v=nvDLBM0l7nA
